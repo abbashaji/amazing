@@ -1,0 +1,58 @@
+id: W-001
+kind: plan
+intent: I-001
+continues: true
+assumes: []
+cells:
+  - id: C-001
+    title: Canonical encoding and content hash
+    goal: >-
+      Set up a dependency-free ES module project and give every record one byte form and one id.
+      Export canonicalize(value) (JSON with object keys sorted; accept only null, booleans, strings,
+      safe integers, arrays and plain objects; throw on anything else) and async contentHash(value)
+      (lowercase hex SHA-256 of the UTF-8 bytes, via WebCrypto globalThis.crypto.subtle).
+      The encoding is an assumption of this plan; the intent does not specify one.
+    read: [intents/I-001.md, README.md]
+    allowed_paths: [package.json, src/codec.mjs, test/codec.test.mjs]
+    outputs: [package.json, src/codec.mjs, test/codec.test.mjs]
+    acceptance:
+      - cmd: node --test test/codec.test.mjs
+
+  - id: C-002
+    title: Verify a genesis record from its hash alone
+    goal: >-
+      Export async verifyGenesis(record, expectedHash), true only when contentHash(record) equals
+      expectedHash. The record holds only version, startTime (integer Unix seconds) and epochSeconds
+      (positive integer); reject missing or extra fields. Tests cover a tampered field and an extra field.
+    read: [intents/I-001.md, src/codec.mjs]
+    after: [C-001]
+    allowed_paths: [src/genesis.mjs, test/genesis.test.mjs]
+    outputs: [src/genesis.mjs, test/genesis.test.mjs]
+    acceptance:
+      - cmd: node --test test/genesis.test.mjs
+
+  - id: C-003
+    title: Epoch arithmetic
+    goal: >-
+      Export pure functions epochAt(now, startTime, epochSeconds) and epochBounds(index, startTime,
+      epochSeconds) over integer Unix seconds, start inclusive and end exclusive. Times before
+      startTime and invalid inputs throw. Default epoch length is 86400 seconds. No system clock reads.
+    read: [intents/I-001.md, package.json]
+    after: [C-001]
+    allowed_paths: [src/epoch.mjs, test/epoch.test.mjs]
+    outputs: [src/epoch.mjs, test/epoch.test.mjs]
+    acceptance:
+      - cmd: node --test test/epoch.test.mjs
+
+  - id: C-004
+    title: Record what the intent is missing
+    goal: >-
+      Write docs/open-questions.md listing what must come from the owner before mechanisms are planned:
+      the intent stops after Section 2, has no Section 0.2 (honest guarantees), and refers to the
+      adversarial simulator in Section 17, which is absent. List each defense named in the threat table
+      whose parameters or algorithm are not defined. Ask questions only; do not invent answers.
+    read: [intents/I-001.md]
+    allowed_paths: [docs/open-questions.md]
+    outputs: [docs/open-questions.md]
+    acceptance:
+      - cmd: grep -q "Section 17" docs/open-questions.md
