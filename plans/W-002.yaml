@@ -1,0 +1,44 @@
+id: W-002
+kind: plan
+intent: I-001
+continues: false
+assumes: []
+cells:
+  - id: C-005
+    title: Verify an epoch history from the genesis hash
+    goal: >-
+      Export async verifyChain(genesis, genesisHash, records), returning true or false. The genesis
+      record must pass verifyGenesis. Each record holds exactly epoch (non-negative safe integer),
+      prev and body (any canonical value). The first prev is genesisHash and each later prev is the
+      contentHash of the record before it. Epochs strictly increase and may skip, so there is at
+      most one record per epoch. Check and hash the same plain copy, as src/genesis.mjs does, and
+      copy all inputs before the first await. An empty history is valid. No system clock reads.
+      The record format is an assumption of this plan; the intent does not specify one. This checks
+      integrity only, not who may add a record or which of two valid histories is the real one.
+      Say so in a code comment and add both as questions to docs/open-questions.md, using the word
+      finalization. Tests cover a tampered body, a reordered history, a repeated epoch, an extra
+      field and a wrong genesis hash.
+    read: [intents/I-001.md, src/codec.mjs, src/genesis.mjs, docs/open-questions.md]
+    allowed_paths: [src/chain.mjs, test/chain.test.mjs, docs/open-questions.md]
+    outputs: [src/chain.mjs, test/chain.test.mjs, docs/open-questions.md]
+    acceptance:
+      - cmd: node --test test/chain.test.mjs
+      - cmd: grep -qi "finalization" docs/open-questions.md
+
+  - id: C-006
+    title: Revert an earlier change
+    goal: >-
+      Export async activeChanges(genesis, genesisHash, records), returning the values of the changes
+      still in effect, in history order. Throw if verifyChain is false. Each body is exactly
+      {type: "change", value} or {type: "revert", target}, where target is the contentHash of an
+      earlier change record that is still in effect. Throw on any other body or target. A revert
+      cannot be reverted; restoring a value takes a new change. Work on one plain copy of the inputs
+      taken before the first await. History is never edited or removed. This body format is an
+      assumption of this plan. Tests cover a revert, an unknown target, a double revert and a
+      revert of a revert.
+    read: [intents/I-001.md, src/codec.mjs, src/chain.mjs]
+    after: [C-005]
+    allowed_paths: [src/state.mjs, test/state.test.mjs]
+    outputs: [src/state.mjs, test/state.test.mjs]
+    acceptance:
+      - cmd: node --test test/state.test.mjs
