@@ -19,6 +19,7 @@ cells:
       finalization. Tests cover a tampered body, a reordered history, a repeated epoch, an extra
       field and a wrong genesis hash.
     read: [intents/I-001.md, src/codec.mjs, src/genesis.mjs, docs/open-questions.md]
+    after: [C-004]
     allowed_paths: [src/chain.mjs, test/chain.test.mjs, docs/open-questions.md]
     outputs: [src/chain.mjs, test/chain.test.mjs, docs/open-questions.md]
     acceptance:
