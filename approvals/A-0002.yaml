@@ -1,0 +1,8 @@
+id: A-0002
+target: plans/W-001.yaml
+blob: 04a78f9060fda41c6e5c09c7194a1c41f00a8b81
+kind: plan
+verdict: approve
+by: owner
+at: 2026-12-25T13:51:58.002Z
+note: admin key

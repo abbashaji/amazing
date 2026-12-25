@@ -1,0 +1,16 @@
+id: C-002
+title: Verify a genesis record from its hash alone
+goal: Export async verifyGenesis(record, expectedHash), true only when contentHash(record) equals expectedHash. The record holds only version, startTime (integer Unix seconds) and epochSeconds (positive integer); reject missing or extra fields. Tests cover a tampered field and an extra field.
+read:
+  - intents/I-001.md
+  - src/codec.mjs
+after:
+  - C-001
+allowed_paths:
+  - src/genesis.mjs
+  - test/genesis.test.mjs
+outputs:
+  - src/genesis.mjs
+  - test/genesis.test.mjs
+acceptance:
+  - cmd: node --test test/genesis.test.mjs

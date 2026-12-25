@@ -1,0 +1,16 @@
+id: C-001
+title: Canonical encoding and content hash
+goal: Set up a dependency-free ES module project and give every record one byte form and one id. Export canonicalize(value) (JSON with object keys sorted; accept only null, booleans, strings, safe integers, arrays and plain objects; throw on anything else) and async contentHash(value) (lowercase hex SHA-256 of the UTF-8 bytes, via WebCrypto globalThis.crypto.subtle). The encoding is an assumption of this plan; the intent does not specify one.
+read:
+  - intents/I-001.md
+  - README.md
+allowed_paths:
+  - package.json
+  - src/codec.mjs
+  - test/codec.test.mjs
+outputs:
+  - package.json
+  - src/codec.mjs
+  - test/codec.test.mjs
+acceptance:
+  - cmd: node --test test/codec.test.mjs

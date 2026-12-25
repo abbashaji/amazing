@@ -1,0 +1,16 @@
+id: C-003
+title: Epoch arithmetic
+goal: Export pure functions epochAt(now, startTime, epochSeconds) and epochBounds(index, startTime, epochSeconds) over integer Unix seconds, start inclusive and end exclusive. Times before startTime and invalid inputs throw. Default epoch length is 86400 seconds. No system clock reads.
+read:
+  - intents/I-001.md
+  - package.json
+after:
+  - C-001
+allowed_paths:
+  - src/epoch.mjs
+  - test/epoch.test.mjs
+outputs:
+  - src/epoch.mjs
+  - test/epoch.test.mjs
+acceptance:
+  - cmd: node --test test/epoch.test.mjs

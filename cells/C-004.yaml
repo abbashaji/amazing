@@ -1,0 +1,11 @@
+id: C-004
+title: Record what the intent is missing
+goal: "Write docs/open-questions.md listing what must come from the owner before mechanisms are planned: the intent stops after Section 2, has no Section 0.2 (honest guarantees), and refers to the adversarial simulator in Section 17, which is absent. List each defense named in the threat table whose parameters or algorithm are not defined. Ask questions only; do not invent answers."
+read:
+  - intents/I-001.md
+allowed_paths:
+  - docs/open-questions.md
+outputs:
+  - docs/open-questions.md
+acceptance:
+  - cmd: grep -q "Section 17" docs/open-questions.md
